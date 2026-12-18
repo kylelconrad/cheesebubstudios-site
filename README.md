@@ -1,8 +1,8 @@
 # cheesebubstudios.com
 
-The website for **Legacies of the Departed**, a narrative RPG from CheeseBub Studios.
+The website for **Old Blood, New Chrome**, a noirpunk narrative RPG from CheeseBub Studios.
 
-Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages at https://cheesebubstudios.com.
+Plain HTML and CSS, no build step. Hosted on GitHub Pages at https://cheesebubstudios.com.
 
 ## Copyright
 
