@@ -24,11 +24,13 @@ p{margin:0}
 
 .label{font-family:var(--typed);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rain)}
 .studio{font-family:var(--typed);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--fog-2)}
-.btn{display:inline-flex;align-items:center;padding:15px 26px;background:var(--blood);color:var(--fog);text-decoration:none;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:15px 26px;background:var(--blood);color:var(--fog);text-decoration:none;
   font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blood-hi);transition:background .2s}
 .btn:hover{background:var(--blood-hi)}
 .btn--ghost{background:transparent;border-color:rgba(230,233,236,.4)}
 .btn--ghost:hover{background:rgba(230,233,236,.08)}
+.mark{width:21px;height:21px;fill:currentColor;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
 
 /* the first screen: the art, the title, the GDD's opening line */
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
@@ -48,16 +50,22 @@ p{margin:0}
 .shot figcaption{padding:20px var(--gutter) 0;max-width:62ch;color:var(--fog-2);font-size:17px}
 .shot .label{display:block;margin-bottom:8px}
 
-.end{padding:clamp(48px,8vw,120px) var(--gutter) clamp(72px,10vw,140px);text-align:center}
-.end h2{font-size:clamp(36px,5vw,64px);margin:12px 0 28px}
+/* the way out: the game on one side, the studio and its Discord on the other */
+.end{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.end__half{padding:clamp(64px,9vw,132px) var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center}
+.end__half+.end__half{border-left:1px solid var(--line)}
+.end h2{font-size:clamp(32px,3.9vw,58px);margin:12px 0 30px}
+.end .btn{margin-top:auto}
 
 .foot{border-top:1px solid var(--line);padding:28px var(--gutter);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   font-family:var(--typed);font-size:13px;letter-spacing:.1em;color:var(--rain)}
+.foot nav{display:flex;gap:26px}
 .foot a{color:var(--fog-2);text-decoration:none}
 .foot a:hover{color:var(--fog)}
 
 .lost{min-height:100svh;display:grid;place-content:center;gap:24px;text-align:center;padding:var(--gutter)}
 .lost h1{font-size:clamp(40px,6vw,80px)}
 
-@media (max-width:520px){.top .btn--ghost{display:none}}
+@media (max-width:760px){.end{grid-template-columns:1fr}.end__half+.end__half{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:520px){.actions .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
