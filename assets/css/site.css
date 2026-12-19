@@ -69,3 +69,6 @@ p{margin:0}
 @media (max-width:760px){.end{grid-template-columns:1fr}.end__half+.end__half{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:520px){.actions .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* the private playtest's note, under the buttons */
+.hero .gate{color:var(--fog-2);font-size:17px;margin:18px 0 0;max-width:52ch}
