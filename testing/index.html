@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing | CheeseBub Studios</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#11161D">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<style>
+.door{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.door input{width:240px;max-width:100%;padding:14px 16px;background:rgba(230,233,236,.06);border:1px solid rgba(230,233,236,.4);color:var(--fog);font:inherit;border-radius:0}
+.door button{cursor:pointer}.door button:disabled{opacity:.6;cursor:default}
+.door p{flex-basis:100%;min-height:1.6em;color:var(--fog-2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="lost">
+  <span class="label">CheeseBub Studios</span>
+  <h1>Testing</h1>
+  <form class="door" id="door"><input id="word" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autofocus required><button class="btn" id="go">Enter</button><p id="say" role="status"></p></form>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script>
+(() => {
+  if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { location.replace('https:' + location.href.slice(5)); return; }
+  const $ = id => document.getElementById(id), KEY = 'testing', PACK = 'pack.bin?v=1a6d0dca';
+  let raw; const load = () => raw || (raw = fetch(PACK).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { raw = null; throw 'load'; }));
+  async function unlock(word) {
+    const b = new Uint8Array(await load()), base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: 310000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const d = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28))), n = new DataView(d.buffer).getUint32(0), list = JSON.parse(new TextDecoder().decode(d.slice(4, 4 + n))), files = {}; let at = 4 + n;
+    for (const f of list) { files[f.name] = { type: f.type, data: d.slice(at, at + f.size) }; at += f.size; }
+    return files;
+  }
+  function show(files) {
+    const text = n => new TextDecoder().decode(files[n].data), pages = JSON.parse(text('pages.json')), id = decodeURIComponent(location.hash.slice(1)).split(',')[0], page = Object.keys(pages).find(p => pages[p].includes(id)) || 'home', art = {};
+    for (const n in files) if (n.startsWith('art/')) art[n.slice(4)] = URL.createObjectURL(new Blob([files[n].data], { type: files[n].type }));
+    const html = text(page + '.html').replace(/art\/([\w.]+)/g, (m, n) => art[n] || m).replace('<!--art-->', () => '<script>window.ART=n=>(' + JSON.stringify(art) + ')[n]<\/script>');
+    document.open(); document.write(html); document.close();
+  }
+  async function go(word, quiet) {
+    $('go').disabled = true; $('say').textContent = quiet ? '' : 'Loading...';
+    try { const f = await unlock(word); try { sessionStorage.setItem(KEY, word); } catch (e) {} show(f); }
+    catch (e) { try { sessionStorage.removeItem(KEY); } catch (x) {} $('go').disabled = false; $('door').hidden = false; $('say').textContent = e === 'load' ? 'That didn’t load. Try again.' : 'Wrong password.'; $('word').select(); }
+  }
+  $('door').addEventListener('submit', e => { e.preventDefault(); go($('word').value.trim()); });
+  let was = null; try { was = sessionStorage.getItem(KEY); } catch (e) {} if (was) { $('door').hidden = true; go(was, true); }
+})();
+</script>
+</body>
+</html>
