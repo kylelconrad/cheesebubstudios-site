@@ -26,7 +26,7 @@
 <script>
 (() => {
   if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { location.replace('https:' + location.href.slice(5)); return; }
-  const $ = id => document.getElementById(id), KEY = 'testing', PACK = 'pack.bin?v=1a6d0dca';
+  const $ = id => document.getElementById(id), KEY = 'testing', PACK = 'pack.bin?v=882e3bb6';
   let raw; const load = () => raw || (raw = fetch(PACK).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { raw = null; throw 'load'; }));
   async function unlock(word) {
     const b = new Uint8Array(await load()), base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
